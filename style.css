@@ -1,91 +1,350 @@
+
+/* =========================
+   CONFIGURATION GÉNÉRALE
+========================= */
+
+:root {
+    --bleu-nuit: #0f172a;
+    --bleu: #2563eb;
+    --bleu-clair: #eff6ff;
+    --fond: #f1f5f9;
+    --blanc: #ffffff;
+    --texte: #0f172a;
+    --texte-secondaire: #64748b;
+    --bordure: #e2e8f0;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    padding: 30px 25px;
-    font-family: Arial, sans-serif, system-ui, -apple-system, 'Open Sans';
-    background-color: #f4f6fb;
-    color: #1e293b;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--fond);
+    color: var(--texte);
+}
+
+
+/* =========================
+   EN-TÊTE
+========================= */
+
+.hero {
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #172554
+    );
+    color: white;
+    padding: 25px 6% 65px;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.nav-text {
+    font-size: 14px;
+    color: #cbd5e1;
+}
+
+.presentation {
+    text-align: center;
+    max-width: 850px;
+    margin: 65px auto 0;
+}
+
+.bienvenue {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    color: #93c5fd;
 }
 
 h1 {
-    text-align: center;
-    font-size: 38px;
-    color: #2563eb;
-    margin-bottom: 10px;
+    margin: 18px 0;
+    font-size: 56px;
+    font-weight: 750;
+    letter-spacing: -2px;
 }
 
-h2 {
-    text-align: center;
-    font-size: 24px;
-    margin-bottom: 40px;
+.formation {
+    font-size: 19px;
+    color: #e2e8f0;
+    line-height: 1.6;
 }
 
+.competences {
+    font-size: 14px;
+    color: #94a3b8;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   TITRE DE LA SECTION
+========================= */
+
+.section-titre {
+    max-width: 1200px;
+    margin: 45px auto 30px;
+    padding: 0 25px;
+}
+
+.section-titre h2 {
+    font-size: 30px;
+    margin: 0 0 10px;
+    letter-spacing: -0.8px;
+}
+
+.section-titre p {
+    color: var(--texte-secondaire);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* =========================
+   GRILLE DES PROJETS
+========================= */
 
 .mesProjets {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    max-width: 1100px;
+    gap: 22px;
+    max-width: 1200px;
     margin: auto;
+    padding: 0 25px;
+
+    counter-reset: numero;
 }
 
+
+/* =========================
+   CARTES DES PROJETS
+========================= */
 
 .projet {
-    display: block;
-    padding: 25px;
-    background-color: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 26px;
+    min-height: 205px;
+
+    background-color: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+
     text-decoration: none;
     color: inherit;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
-    transition: 0.3s;
+
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.03);
+
+    counter-increment: numero;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
 }
+
+
+/* Numérotation automatique */
+
+.projet::before {
+    content: counter(numero, decimal-leading-zero);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 43px;
+    height: 43px;
+    margin-bottom: 22px;
+
+    background-color: var(--bleu-clair);
+    color: var(--bleu);
+
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.25s ease;
+}
+
+
+/* Flèche en haut à droite */
+
+.projet::after {
+    content: "↗";
+    position: absolute;
+    top: 26px;
+    right: 26px;
+
+    color: #94a3b8;
+    font-size: 23px;
+
+    transition: 0.25s ease;
+}
+
+
+/* Titres des projets */
 
 .projet h3 {
     margin: 0 0 12px;
-    font-size: 19px;
-    color: #2563eb;
+    font-size: 18px;
+    font-weight: 650;
+    color: var(--texte);
 }
 
+
+/* Descriptions */
 
 .projet p {
     margin: 0;
     font-size: 14px;
-    color: #64748b;
-    line-height: 1.6;
+    line-height: 1.7;
+    color: var(--texte-secondaire);
 }
 
 
+/* =========================
+   ANIMATIONS
+========================= */
+
 .projet:hover {
-    transform: translateY(-5px);
-    border-color: #2563eb;
-    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
-    cursor: pointer;
+    transform: translateY(-6px);
+    border-color: var(--bleu);
+
+    box-shadow: 0 12px 30px
+        rgba(37, 99, 235, 0.10);
+}
+
+.projet:hover::before {
+    background-color: var(--bleu);
+    color: white;
+}
+
+.projet:hover::after {
+    color: var(--bleu);
+    transform: translate(3px, -3px);
+}
+
+.projet:hover h3 {
+    color: var(--bleu);
 }
 
 .projet:focus-visible {
-    outline: 3px solid #2563eb;
-    outline-offset: 3px;
+    outline: 3px solid var(--bleu);
+    outline-offset: 4px;
 }
 
 
+/* =========================
+   PIED DE PAGE
+========================= */
+
+footer {
+    max-width: 1150px;
+    margin: 60px auto 0;
+    padding: 25px 15px;
+
+    border-top: 1px solid var(--bordure);
+    text-align: center;
+    color: var(--texte-secondaire);
+    font-size: 13px;
+}
+
+
+/* =========================
+   RESPONSIVE - TABLETTE
+========================= */
+
 @media (max-width: 900px) {
+
     .mesProjets {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    h1 {
+        font-size: 46px;
+    }
+
 }
 
 
+/* =========================
+   RESPONSIVE - MOBILE
+========================= */
+
 @media (max-width: 600px) {
+
     .mesProjets {
         grid-template-columns: 1fr;
+        padding: 0 18px;
+        gap: 16px;
     }
 
-    body {
-        padding: 25px 15px;
+    .hero {
+        padding: 20px 20px 40px;
     }
+
+    .presentation {
+        margin-top: 40px;
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    .formation {
+        font-size: 16px;
+    }
+
+    .bienvenue {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .section-titre {
+        padding: 0 18px;
+    }
+
+    .section-titre h2 {
+        font-size: 25px;
+    }
+
+    .projet {
+        min-height: 180px;
+    }
+
+}
+
+
+/* Accessibilité : réduction des animations */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .projet,
+    .projet::before,
+    .projet::after {
+        transition: none;
+    }
+
+    .projet:hover {
+        transform: none;
+    }
+
 }
