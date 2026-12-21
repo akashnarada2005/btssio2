@@ -7,15 +7,19 @@
     --bleu-nuit: #0f172a;
     --bleu: #2563eb;
     --bleu-clair: #eff6ff;
+
     --fond: #f1f5f9;
     --blanc: #ffffff;
+
     --texte: #0f172a;
     --texte-secondaire: #64748b;
+
     --bordure: #e2e8f0;
 }
 
 * {
     box-sizing: border-box;
+    scroll-behavior: smooth;
 }
 
 body {
@@ -36,13 +40,15 @@ body {
         #0f172a,
         #172554
     );
+
     color: white;
-    padding: 25px 6% 65px;
+    padding: 25px 6% 75px;
 }
 
 nav {
     max-width: 1200px;
     margin: auto;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -59,10 +65,13 @@ nav {
     color: #cbd5e1;
 }
 
+
+/* Présentation */
+
 .presentation {
     text-align: center;
     max-width: 850px;
-    margin: 65px auto 0;
+    margin: 70px auto 0;
 }
 
 .bienvenue {
@@ -92,27 +101,131 @@ h1 {
 }
 
 
+/* Bouton principal */
+
+.bouton {
+    display: inline-block;
+
+    margin-top: 25px;
+    padding: 13px 22px;
+
+    background-color: var(--bleu);
+    color: white;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: 0.25s ease;
+}
+
+.bouton:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-3px);
+}
+
+
 /* =========================
-   TITRE DE LA SECTION
+   TITRE PRINCIPAL
 ========================= */
 
 .section-titre {
     max-width: 1200px;
-    margin: 45px auto 30px;
+    margin: 55px auto 35px;
     padding: 0 25px;
 }
 
+.sous-titre {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--bleu);
+}
+
 .section-titre h2 {
-    font-size: 30px;
-    margin: 0 0 10px;
+    font-size: 32px;
+    margin: 10px 0;
     letter-spacing: -0.8px;
 }
 
 .section-titre p {
     color: var(--texte-secondaire);
     font-size: 15px;
-    line-height: 1.6;
+    line-height: 1.7;
     margin: 0;
+}
+
+
+/* =========================
+   CATÉGORIES
+========================= */
+
+.categorie {
+    max-width: 1200px;
+    margin: 0 auto 55px;
+    padding: 0 25px;
+}
+
+
+/* En-tête de chaque catégorie */
+
+.categorie-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--bordure);
+}
+
+.numero-categorie {
+    display: inline-block;
+
+    margin-bottom: 8px;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    color: var(--bleu);
+}
+
+.categorie-entete h2 {
+    margin: 0 0 8px;
+
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.categorie-entete p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: var(--texte-secondaire);
+}
+
+
+/* Nombre de projets */
+
+.nombre-projets {
+    flex-shrink: 0;
+
+    padding: 8px 13px;
+
+    background-color: var(--bleu-clair);
+    color: var(--bleu);
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
 }
 
 
@@ -122,13 +235,10 @@ h1 {
 
 .mesProjets {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-    max-width: 1200px;
-    margin: auto;
-    padding: 0 25px;
 
-    counter-reset: numero;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
 }
 
 
@@ -138,21 +248,22 @@ h1 {
 
 .projet {
     position: relative;
+
     display: flex;
     flex-direction: column;
-    padding: 26px;
-    min-height: 205px;
+
+    padding: 25px;
+    min-height: 190px;
 
     background-color: var(--blanc);
+
     border: 1px solid var(--bordure);
-    border-radius: 16px;
+    border-radius: 14px;
 
     text-decoration: none;
     color: inherit;
 
     box-shadow: 0 3px 8px rgba(15, 23, 42, 0.03);
-
-    counter-increment: numero;
 
     transition:
         transform 0.25s ease,
@@ -161,61 +272,54 @@ h1 {
 }
 
 
-/* Numérotation automatique */
+/* Petit symbole */
 
 .projet::before {
-    content: counter(numero, decimal-leading-zero);
+    content: "↗";
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    width: 43px;
-    height: 43px;
+    width: 40px;
+    height: 40px;
+
     margin-bottom: 22px;
 
     background-color: var(--bleu-clair);
     color: var(--bleu);
 
     border-radius: 10px;
-    font-size: 14px;
+
+    font-size: 20px;
     font-weight: 700;
 
     transition: 0.25s ease;
 }
 
 
-/* Flèche en haut à droite */
+/* Titre */
 
-.projet::after {
-    content: "↗";
-    position: absolute;
-    top: 26px;
-    right: 26px;
+.projet h3 {
+    margin: 0 0 10px;
 
-    color: #94a3b8;
-    font-size: 23px;
+    font-size: 17px;
+    font-weight: 700;
+
+    color: var(--texte);
 
     transition: 0.25s ease;
 }
 
 
-/* Titres des projets */
-
-.projet h3 {
-    margin: 0 0 12px;
-    font-size: 18px;
-    font-weight: 650;
-    color: var(--texte);
-}
-
-
-/* Descriptions */
+/* Description */
 
 .projet p {
     margin: 0;
-    font-size: 14px;
+
+    font-size: 13px;
     line-height: 1.7;
+
     color: var(--texte-secondaire);
 }
 
@@ -225,21 +329,17 @@ h1 {
 ========================= */
 
 .projet:hover {
-    transform: translateY(-6px);
+    transform: translateY(-5px);
+
     border-color: var(--bleu);
 
-    box-shadow: 0 12px 30px
-        rgba(37, 99, 235, 0.10);
+    box-shadow:
+        0 12px 30px rgba(37, 99, 235, 0.10);
 }
 
 .projet:hover::before {
     background-color: var(--bleu);
     color: white;
-}
-
-.projet:hover::after {
-    color: var(--bleu);
-    transform: translate(3px, -3px);
 }
 
 .projet:hover h3 {
@@ -253,16 +353,89 @@ h1 {
 
 
 /* =========================
+   SECTION PROFIL
+========================= */
+
+.profil {
+    max-width: 1150px;
+    margin: 75px auto 0;
+    padding: 0 25px;
+}
+
+.profil-contenu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 35px;
+
+    background-color: white;
+
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+}
+
+.profil-contenu h2 {
+    margin: 10px 0;
+
+    font-size: 25px;
+    letter-spacing: -0.5px;
+}
+
+.profil-contenu p {
+    max-width: 650px;
+
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.8;
+
+    color: var(--texte-secondaire);
+}
+
+
+/* Bouton CV */
+
+.bouton-cv {
+    flex-shrink: 0;
+
+    padding: 13px 20px;
+
+    background-color: var(--bleu);
+    color: white;
+
+    border-radius: 9px;
+
+    text-decoration: none;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: 0.25s ease;
+}
+
+.bouton-cv:hover {
+    background-color: #1d4ed8;
+    transform: translateY(-3px);
+}
+
+
+/* =========================
    PIED DE PAGE
 ========================= */
 
 footer {
     max-width: 1150px;
+
     margin: 60px auto 0;
     padding: 25px 15px;
 
     border-top: 1px solid var(--bordure);
+
     text-align: center;
+
     color: var(--texte-secondaire);
     font-size: 13px;
 }
@@ -291,18 +464,12 @@ footer {
 
 @media (max-width: 600px) {
 
-    .mesProjets {
-        grid-template-columns: 1fr;
-        padding: 0 18px;
-        gap: 16px;
-    }
-
     .hero {
-        padding: 20px 20px 40px;
+        padding: 20px 20px 45px;
     }
 
     .presentation {
-        margin-top: 40px;
+        margin-top: 45px;
     }
 
     h1 {
@@ -318,32 +485,91 @@ footer {
         letter-spacing: 2px;
     }
 
+    .competences {
+        font-size: 12px;
+    }
+
     .section-titre {
         padding: 0 18px;
+        margin-top: 40px;
     }
 
     .section-titre h2 {
-        font-size: 25px;
+        font-size: 26px;
+    }
+
+    .categorie {
+        padding: 0 18px;
+        margin-bottom: 45px;
+    }
+
+    .categorie-entete {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .categorie-entete h2 {
+        font-size: 19px;
+    }
+
+    .categorie-entete p {
+        font-size: 13px;
+    }
+
+    .nombre-projets {
+        font-size: 10px;
+        padding: 7px 9px;
+    }
+
+    .mesProjets {
+        grid-template-columns: 1fr;
+        gap: 15px;
     }
 
     .projet {
-        min-height: 180px;
+        min-height: 165px;
+        padding: 22px;
+    }
+
+    .profil {
+        padding: 0 18px;
+        margin-top: 50px;
+    }
+
+    .profil-contenu {
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 25px;
+    }
+
+    .profil-contenu h2 {
+        font-size: 22px;
+    }
+
+    footer {
+        margin-top: 45px;
     }
 
 }
 
 
-/* Accessibilité : réduction des animations */
+/* =========================
+   ACCESSIBILITÉ
+========================= */
 
 @media (prefers-reduced-motion: reduce) {
 
-    .projet,
-    .projet::before,
-    .projet::after {
-        transition: none;
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
     }
 
-    .projet:hover {
+    .projet:hover,
+    .bouton:hover,
+    .bouton-cv:hover {
         transform: none;
     }
 
